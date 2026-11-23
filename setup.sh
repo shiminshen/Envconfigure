@@ -124,6 +124,22 @@ ln -fs "$PWD/zshrc" "$HOME/.zshrc"
 ln -fs "$PWD/nvim" "$HOME/.config/nvim"
 ln -fs "$PWD/.tmux/.tmux.conf" "$HOME/.tmux.conf"
 
+# herdr: config is symlinked, plugins are installed at the commits pinned in
+# herdr/plugins.txt (worktrunk is the `wt` CLI the worktrunk plugin drives)
+echo "Setting up herdr..."
+brew install herdr worktrunk
+mkdir -p "$HOME/.config/herdr"
+ln -fs "$PWD/herdr/config.toml" "$HOME/.config/herdr/config.toml"
+installed_herdr_plugins="$(herdr plugin list 2>/dev/null || true)"
+while read -r plugin_repo plugin_ref; do
+    case "$plugin_repo" in ''|\#*) continue ;; esac
+    case "$installed_herdr_plugins" in
+        *"github:$plugin_repo@$plugin_ref"*) continue ;;
+    esac
+    herdr plugin install "$plugin_repo" --ref "$plugin_ref" --yes ||
+        echo "Warning: could not install herdr plugin $plugin_repo"
+done < herdr/plugins.txt
+
 # Install fzf-git plugin
 if [ ! -d "${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/fzf-git" ]; then
     echo "Installing fzf-git plugin..."

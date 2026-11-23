@@ -1,0 +1,7 @@
+# herdr plugins installed by setup.sh: <owner/repo> <commit>
+# Each commit is one whose manifest and install script were read before
+# installing; herdr plugins run unsandboxed. To move one forward, read the new
+# code, then change the commit here and run `herdr plugin update`.
+jeffarese/herdr-bar 7ce30f32123a7dda8bd0d14419d5ee258f93dd54
+persiyanov/herdr-reviewr bb71050caa5d3a0b1a414527783eb7a772447f9f
+devashish2203/herdr-worktrunk f9df9ba700b8a4f4d97ddfe3ea3eb345e80b880b

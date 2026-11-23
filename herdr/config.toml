@@ -1,0 +1,51 @@
+onboarding = false
+# Herdr defaults, plus the tmux habits from ~/.tmux.conf (prefix C-a).
+# Where a tmux key differs from the default, both are bound (default first).
+# Not listed = herdr default (prefix+c new tab, prefix+g goto, prefix+r resize
+# mode, prefix+shift+r reload config, prefix+shift+h/j/k/l swap panes, ...).
+
+[keys]
+prefix = "ctrl+a"
+
+# tabs
+previous_tab = ["prefix+p", "prefix+ctrl+h"]
+next_tab = ["prefix+n", "prefix+ctrl+l"]
+rename_tab = "prefix+comma"
+close_tab = "prefix+ampersand"
+
+# panes
+split_vertical = ["prefix+v", "prefix+shift+minus"]   # side by side; tmux "_"
+zoom = ["prefix+z", "prefix+plus"]
+copy_mode = ["prefix+[", "prefix+enter"]
+
+# workspaces
+detach = "prefix+d"
+new_workspace = ["prefix+shift+n", "prefix+ctrl+c"]
+workspace_picker = ["prefix+w", "prefix+s"]
+settings = "prefix+shift+s"                           # prefix+s is the picker
+
+# navigate mode: ctrl+j / ctrl+k pick the workspace; arrows still work.
+# Plain j/k stay on their default (pane down/up), so nothing is displaced.
+navigate_workspace_down = ["ctrl+j", "down"]
+navigate_workspace_up = ["ctrl+k", "up"]
+
+# plugins
+new_worktree = ""                                     # prefix+shift+g goes to worktrunk
+
+[[keys.command]]
+key = "prefix+space"
+type = "plugin_action"
+command = "herdr-bar.open"
+description = "command bar: fuzzy-jump to any tab, pane or agent"
+
+[[keys.command]]
+key = "prefix+f"
+type = "plugin_action"
+command = "persiyanov.reviewr.toggle"
+description = "reviewr: toggle the diff review pane"
+
+[[keys.command]]
+key = "prefix+shift+g"
+type = "plugin_action"
+command = "worktrunk.open"
+description = "worktree: switch / create from default branch"
