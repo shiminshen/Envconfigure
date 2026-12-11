@@ -113,7 +113,6 @@ export EDITOR='nvim'
 alias vi='nvim'
 alias v='nvim'
 alias lg='lazygit'
-alias tmux='tmux -2'
 alias zshrc='nvim ~/.zshrc'
 alias rz='source ~/.zshrc'
 alias e='exit'
@@ -123,11 +122,11 @@ alias c='bat'  # kept as is since it's shorter
 alias f='fd'   # kept as is since it's shorter
 alias vel='nvim .env.local'
 # eza (modern ls replacement) aliases
-alias ls='eza --color=always --group-directories-first'
-alias ll='eza -alF --color=always --group-directories-first'
-alias la='eza -a --color=always --group-directories-first'
-alias l='eza -F --color=always --group-directories-first'
-alias lt='eza -aT --color=always --group-directories-first'
+alias ls='eza --group-directories-first'
+alias ll='eza -alF --group-directories-first'
+alias la='eza -a --group-directories-first'
+alias l='eza -F --group-directories-first'
+alias lt='eza -aT --group-directories-first'
 alias l.='eza -a | egrep "^\."'
 
 # Modern CLI tool aliases
@@ -146,24 +145,16 @@ alias diff='delta'
 # Additional useful aliases for modern tools
 alias tree='eza --tree'
 alias preview='bat --paging=never'
-alias search='rg -i'
 
 # Initialize zoxide (better cd)
 # eval "$(zoxide init zsh)"
 
 export GOOGLE_CLOUD_PROJECT="1017746689411"
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh"  ] && . "$NVM_DIR/nvm.sh" # This loads nvm
-
-# fzf
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-
-# Fig post block. Keep at the bottom of this file.
 # export PATH="/Users/damon/.cargo/bin:/opt/homebrew/opt/curl/bin:$PATH"
 # Forgit plugin (already exported FORGIT_INSTALL_DIR before instant prompt)
 [ -f $HOMEBREW_PREFIX/share/forgit/forgit.plugin.zsh ] && source $HOMEBREW_PREFIX/share/forgit/forgit.plugin.zsh
 
-export LANG=en_US@UTF-8
+export LANG=en_US.UTF-8
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
@@ -265,9 +256,6 @@ Please generate a concise, one-line commit message with conventional commit of l
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-# Created by `pipx` on 2025-06-23 01:35:45
-export PATH="$PATH:/Users/damon/.local/bin"
-
 # dlai claude code provider
 # export CLAUDE_CODE_USE_BEDROCK=1
 
@@ -277,3 +265,17 @@ export PATH="$PATH:/Users/damon/.local/bin"
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+# Agentic SEO Skill — GSC service account credentials (reusing GTM MCP SA)
+export GSC_CREDENTIALS_PATH="$HOME/Code/deeplearningai/google-tag-manager-mcp-server/dlai-learning-platform-4ee5df16e50c.json"
+
+
+# pnpm
+export PNPM_HOME="/Users/damon/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
